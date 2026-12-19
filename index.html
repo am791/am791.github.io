@@ -772,8 +772,8 @@
       </div>
       <h1>Arjit Mittal</h1>
       <p class="hero-sub">
-        <strong>C++ Systems Infrastructure &amp; Production Python/AI Backends.</strong>
-        5+ years building reliable software across both ends of the stack — from GPU SDK build systems, memory diagnostics, and obfuscated crash triage to end-to-end LLM + OCR financial automation platforms.
+        <strong>C++ Systems Infrastructure &amp; Python/AI Backends.</strong>
+        5+ years building reliable software across both ends of the stack — from GPU SDK build systems, memory diagnostics, and obfuscated crash triage to end-to-end LLM + OCR financial automation backends.
       </p>
       <div class="actions">
         <a class="btn btn-primary" href="./arjit_mittal_resume.pdf" target="_blank" rel="noopener">Download Resume PDF ↗</a>
@@ -784,7 +784,7 @@
     </div>
 
     <!-- 5-Metric Impact Strip -->
-    <div class="impact-strip" aria-label="Selected production impact metrics">
+    <div class="impact-strip" aria-label="Selected engineering impact metrics">
       <div class="metric-card">
         <div class="metric-val">5+ yrs</div>
         <div class="metric-label">Intern → Senior SWE (2 Internal Promotions)</div>
@@ -811,17 +811,17 @@
     <section id="case-studies">
       <div class="section-head">
         <h2 class="section-title">Architectural Case Studies</h2>
-        <span class="section-note">Sanitized patterns &amp; trade-offs · Click any card to read</span>
+        <span class="section-note">Sanitized engineering patterns &amp; trade-offs · Click any card to read</span>
       </div>
       <div class="card-stack">
-        <article class="card card-interactive" tabindex="0" role="button" data-drawer="cs-afo">
+        <article class="card card-interactive" tabindex="0" role="button" data-drawer="cs-finance-ai">
           <div class="card-meta">
             <span class="tag-mono">Backend &amp; AI Systems · FastAPI · MongoDB</span>
             <span class="read-cue">Read breakdown →</span>
           </div>
           <h3>Designing a Low-Latency Finance AI Document Pipeline with Human-in-the-Loop Validation</h3>
           <p>
-            Architected AFO's end-to-end document ingestion and reconciliation workflow combining PaddleOCR and LLMs behind FastAPI and MongoDB across 9+ downstream services — cutting end-to-end invoice turnaround from 180s to 55s without sacrificing financial accuracy.
+            Architected an end-to-end document ingestion and reconciliation backend combining PaddleOCR and LLMs behind FastAPI and MongoDB across 9+ downstream financial services — reducing benchmarked end-to-end invoice processing from 180s to 55s with exception-first human validation.
           </p>
           <div class="pill-row">
             <span class="pill">Python / FastAPI</span>
@@ -869,11 +869,11 @@
       </div>
     </section>
 
-    <!-- Selected Work / Projects -->
+    <!-- Selected Open-Source & Independent Work -->
     <section id="projects">
       <div class="section-head">
-        <h2 class="section-title">Selected Engineering Work</h2>
-        <span class="section-note">Production systems &amp; interactive tooling</span>
+        <h2 class="section-title">Open-Source &amp; Independent Work</h2>
+        <span class="section-note">Personal engineering tools &amp; systems prototypes</span>
       </div>
       <div class="card-grid-2">
         <article class="card">
@@ -896,20 +896,20 @@
 
         <article class="card">
           <div class="card-meta">
-            <span class="tag-mono">Production SaaS · AIHIFusion</span>
+            <span class="tag-mono">Open Source · Real-Time Sync</span>
           </div>
-          <h3>AFO — Finance AI Automation Platform</h3>
+          <h3>AlphaDraw — Real-Time Collaborative State Engine</h3>
           <p>
-            End-to-end finance operations platform automating invoice generation, AR/AP workflows, payment reconciliation, TDS validation, and GST reconciliation across 9+ downstream services for production business clients (~750+ monthly invoices from initial launch).
+            Multi-room real-time drawing and chat application built on Node.js, Express, Socket.io, and HTML5 Canvas — implementing synchronized room state, low-latency event broadcasting, and turn-based session coordination across concurrent clients.
           </p>
           <div class="pill-row">
-            <span class="pill">FastAPI</span>
-            <span class="pill">MongoDB</span>
-            <span class="pill">React.js</span>
-            <span class="pill">LLMs + OCR</span>
+            <span class="pill">Node.js / Express</span>
+            <span class="pill">Socket.io</span>
+            <span class="pill">HTML5 Canvas</span>
+            <span class="pill">Room State Sync</span>
           </div>
           <div class="project-links">
-            <a href="https://afo.aihifusion.com" target="_blank" rel="noopener">Product Site ↗</a>
+            <a href="https://github.com/am791" target="_blank" rel="noopener">View on GitHub ↗</a>
           </div>
         </article>
       </div>
@@ -963,7 +963,7 @@
               <span class="role-title">Senior Software Engineer</span>
               <span class="role-dates">Apr 2025 – Present</span>
             </div>
-            <p class="role-desc">Leading architecture and backend delivery for AFO (Finance AI platform): FastAPI, LLM + PaddleOCR pipeline (180s → 55s), and MongoDB data modeling across 9+ downstream reconciliation services.</p>
+            <p class="role-desc">Leading architecture and end-to-end backend delivery for an enterprise Finance AI automation platform: FastAPI services, LLM + PaddleOCR extraction pipeline (180s → 55s benchmarked turnaround w/ HITL), and MongoDB data modeling across 9+ downstream reconciliation services.</p>
           </div>
           <div class="role-item">
             <div class="role-top">
@@ -1140,12 +1140,12 @@
       bindCopyEmail('copyEmailHero', 'arjitm.mittal@gmail.com');
       bindCopyEmail('copyEmailContact', 'Copy Email');
 
-      // Reader Drawer Content (Sanitized Case Studies & Engineering Notes)
+      // Reader Drawer Content (Sanitized Engineering Case Studies & Notes)
       const ARTICLES = {
-        'cs-afo': {
-          kicker: 'Case Study 01 · Backend & Finance AI',
+        'cs-finance-ai': {
+          kicker: 'Case Study 01 · Backend & Finance AI (Sanitized)',
           title: 'Designing a Low-Latency Finance AI Document Pipeline with Human-in-the-Loop Validation',
-          summary: 'How AFO replaced manual multi-step invoice processing with an OCR + LLM extraction pipeline behind FastAPI and MongoDB — cutting end-to-end turnaround by ~70% (180s → 55s) while preserving accounting accuracy.',
+          summary: 'Architectural breakdown of a multi-stage OCR + LLM document ingestion pipeline behind FastAPI and MongoDB — reducing benchmarked end-to-end invoice processing by ~70% (180s → 55s) while preserving accounting accuracy.',
           html: `
             <h4>Problem &amp; Constraints</h4>
             <p>Finance teams handling GST, TDS, and AR/AP workflows deal with highly inconsistent vendor invoice layouts. Pure rule-based parsers break on minor layout shifts, while naive end-to-end LLM calls introduce unpredictable latency and silent numeric hallucinations unacceptable in accounting ledgers.</p>
@@ -1160,15 +1160,15 @@ Human-in-the-Loop Review UI (React.js) → MongoDB → 9+ Reconciliation Service
               <li><strong>Multi-stage document modeling in MongoDB:</strong> Designed indexed schemas separating raw extraction snapshots, human-corrected states, and finalized financial records so 9+ downstream reconciliation services consume stable contracts cleanly.</li>
               <li><strong>Audit-first human-in-the-loop (HITL):</strong> Built the React validation flow around exception highlighting (tax totals, vendor GSTINs, line-item math) instead of forcing manual review on high-confidence fields.</li>
             </ul>
-            <h4>Measured Outcome</h4>
+            <h4>Engineering Outcome</h4>
             <ul>
-              <li>Cut end-to-end invoice processing time by <strong>~70% (180s → 55s)</strong> including human validation.</li>
-              <li>Replaced manual finance workflows from launch across <strong>7 initial business clients (~750 monthly invoices)</strong> with clean schema evolution across <strong>9+ downstream services</strong>.</li>
+              <li>Reduced benchmarked end-to-end invoice processing time by <strong>~70% (180s → 55s)</strong> including human-in-the-loop validation.</li>
+              <li>Unified extraction outputs and indexing strategies across <strong>9+ downstream financial reconciliation services</strong> (AR/AP, payment matching, TDS validation, and GST compliance) with clean schema evolution.</li>
             </ul>
           `
         },
         'cs-cpp': {
-          kicker: 'Case Study 02 · C++ Systems & Reliability',
+          kicker: 'Case Study 02 · C++ Systems & Reliability (Sanitized)',
           title: 'Modernizing Legacy C++ Builds, Memory Reliability & IP-Safe Crash Triage',
           summary: 'Addressing three compounding bottlenecks in a large C++ GPU SDK codebase: 35–40 minute builds, long-running memory leaks, and stripped production binaries that slowed crash investigations to 2.5 hours.',
           html: `
@@ -1180,7 +1180,7 @@ Human-in-the-Loop Review UI (React.js) → MongoDB → 9+ Reconciliation Service
               <li><strong>Shift-left memory diagnostics with ASAN:</strong> Integrated AddressSanitizer (ASAN) harnesses and automated Linux diagnostic scripts directly into Gerrit/Jenkins verification flows, identifying and resolving <strong>3,000+ C++ memory leaks</strong> before release.</li>
               <li><strong>Obfuscated debug symbol pipeline:</strong> Engineered a symbol mapping workflow that kept shipped production binaries free of readable proprietary identifiers while allowing internal engineers to reconstruct actionable stack traces rapidly.</li>
             </ul>
-            <h4>Measured Outcome</h4>
+            <h4>Engineering Outcome</h4>
             <ul>
               <li>Reduced crash triage and fault-identification time by <strong>80% (2.5 hours → 30 minutes)</strong> without exposing proprietary source symbols in production binaries.</li>
               <li>Substantially improved runtime stability for long-running GPU workloads and daily developer iteration velocity.</li>
@@ -1188,7 +1188,7 @@ Human-in-the-Loop Review UI (React.js) → MongoDB → 9+ Reconciliation Service
           `
         },
         'cs-tracing': {
-          kicker: 'Case Study 03 · Developer Infrastructure',
+          kicker: 'Case Study 03 · Developer Infrastructure (Sanitized)',
           title: 'Automating Cross-Team API Tracing Across GPU SDK Interfaces',
           summary: 'Eliminating brittle hand-written trace macros across shared C++ GPU SDK boundaries with an automated Python instrumentation pipeline adopted by 5+ engineering teams.',
           html: `
@@ -1199,7 +1199,7 @@ Human-in-the-Loop Review UI (React.js) → MongoDB → 9+ Reconciliation Service
               <li><strong>Automated header-to-trace generation:</strong> Built a Python pipeline parsing SDK interface definitions to emit consistent trace wrappers automatically during build validation.</li>
               <li><strong>Zero-drift CI enforcement:</strong> Wired generation checks into existing Jenkins/Gerrit workflows so new or modified public APIs automatically inherited standardized tracing with minimal manual intervention.</li>
             </ul>
-            <h4>Measured Outcome</h4>
+            <h4>Engineering Outcome</h4>
             <ul>
               <li>Eliminated <strong>90% of manual trace instrumentation effort</strong> across GPU SDK interfaces.</li>
               <li>Standardized root-cause debugging diagnostics across <strong>5+ engineering teams</strong>.</li>
