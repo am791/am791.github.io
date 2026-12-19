@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arjit Mittal — Senior Software Engineer</title>
+  <meta name="description" content="Senior Software Engineer with 5+ years of experience across low-level C++ systems infrastructure and production Python/AI web backends." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-subtle: #f4f4f5;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --text: #18181b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+      --accent: #0f172a;
+      --accent-blue: #1d4ed8;
+      --accent-blue-soft: rgba(29, 78, 216, 0.08);
+      --badge-bg: #f4f4f5;
+      --badge-text: #27272a;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-drawer: -12px 0 40px rgba(0, 0, 0, 0.12);
+      --overlay: rgba(9, 9, 11, 0.45);
+      --radius: 10px;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #09090b;
+      --surface: #111114;
+      --surface-subtle: #18181b;
+      --border: #27272a;
+      --border-strong: #3f3f46;
+      --text: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent: #fafafa;
+      --accent-blue: #60a5fa;
+      --accent-blue-soft: rgba(96, 165, 250, 0.12);
+      --badge-bg: #18181b;
+      --badge-text: #d4d4d8;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-drawer: -12px 0 40px rgba(0, 0, 0, 0.6);
+      --overlay: rgba(0, 0, 0, 0.7);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .brand {
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 44px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16a34a;
+      display: inline-block;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin-bottom: 26px;
+      line-height: 1.65;
+    }
+
+    .hero-sub strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-subtle);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    /* Impact Strip */
+    .impact-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin: 12px 0 56px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .metric-val {
+      font-family: var(--mono);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .metric-label {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* Sections */
+    section {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .section-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Cards Grid */
+    .card-stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .card-interactive {
+      cursor: pointer;
+    }
+
+    .card-interactive:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tag-mono {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--accent-blue);
+      background: var(--accent-blue-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    .read-cue {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .card-interactive:hover .read-cue {
+      color: var(--accent-blue);
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 14px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+    }
+
+    .project-links a {
+      color: var(--accent-blue);
+      font-weight: 500;
+    }
+
+    .project-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Engineering Notes List */
+    .notes-list {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .note-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .note-row:last-child {
+      border-bottom: none;
+    }
+
+    .note-row:hover {
+      background: var(--surface-subtle);
+    }
+
+    .note-row h3 {
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .note-row p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .note-arrow {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: grid;
+      gap: 20px;
+    }
+
+    .role-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+    }
+
+    .company-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .company-name {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .company-span {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .role-item {
+      padding: 10px 0 10px 16px;
+      border-left: 2px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .role-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .role-item.current {
+      border-left-color: var(--accent-blue);
+    }
+
+    .role-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .role-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .role-dates {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .role-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* Stack Table */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .stack-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .stack-box h4 {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    /* Contact */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .contact-card h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .contact-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      max-width: 480px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      margin-top: 24px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* Slide-over Reader Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--overlay);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      width: min(680px, 100vw);
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      box-shadow: var(--shadow-drawer);
+      z-index: 100;
+      transform: translateX(100%);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 26px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-kicker {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .drawer-close {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .drawer-close:hover {
+      border-color: var(--border-strong);
+    }
+
+    .drawer-body {
+      padding: 28px 26px 48px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .drawer-body h2 {
+      font-size: 1.45rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .drawer-summary {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-body h4 {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      margin: 22px 0 8px;
+    }
+
+    .drawer-body p {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .drawer-body ul {
+      padding-left: 18px;
+      margin-bottom: 14px;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .drawer-body li {
+      margin-bottom: 7px;
+    }
+
+    .drawer-body li strong {
+      color: var(--text);
+    }
+
+    .arch-diagram {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      color: var(--text);
+      line-height: 1.55;
+      margin: 14px 0 18px;
+      white-space: pre;
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .impact-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .impact-strip .metric-card:last-child {
+        grid-column: span 2;
+      }
+      .card-grid-2,
+      .stack-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links .hide-sm {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero {
+        padding: 44px 0 28px;
+      }
+      .impact-strip {
+        grid-template-columns: 1fr;
+      }
+      .impact-strip .metric-card:last-child {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">arjit.mittal</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#case-studies" class="hide-sm">Case Studies</a>
+        <a href="#projects" class="hide-sm">Projects</a>
+        <a href="#notes" class="hide-sm">Notes</a>
+        <a href="#experience" class="hide-sm">Experience</a>
+        <a href="./arjit_mittal_resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle theme">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="eyebrow">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Senior Software Engineer · Delhi / Gurugram, India</span>
+      </div>
+      <h1>Arjit Mittal</h1>
+      <p class="hero-sub">
+        <strong>C++ Systems Infrastructure &amp; Production Python/AI Backends.</strong>
+        5+ years building reliable software across both ends of the stack — from GPU SDK build systems, memory diagnostics, and obfuscated crash triage to end-to-end LLM + OCR financial automation platforms.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="./arjit_mittal_resume.pdf" target="_blank" rel="noopener">Download Resume PDF ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/arjitmittal" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/am791" target="_blank" rel="noopener">GitHub ↗</a>
+        <button class="btn" id="copyEmailHero" type="button" data-email="arjitm.mittal@gmail.com">arjitm.mittal@gmail.com</button>
+      </div>
+    </div>
+
+    <!-- 5-Metric Impact Strip -->
+    <div class="impact-strip" aria-label="Selected production impact metrics">
+      <div class="metric-card">
+        <div class="metric-val">5+ yrs</div>
+        <div class="metric-label">Intern → Senior SWE (2 Internal Promotions)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">~70%</div>
+        <div class="metric-label">Faster Invoice Pipeline (180s → 55s w/ HITL)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">Up to 75%</div>
+        <div class="metric-label">Faster Incremental CMake Builds</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">3,000+</div>
+        <div class="metric-label">C++ Memory Leaks Resolved via ASAN</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">80%</div>
+        <div class="metric-label">Faster Crash Triage (2.5h → 30m)</div>
+      </div>
+    </div>
+
+    <!-- Sanitized Architectural Case Studies -->
+    <section id="case-studies">
+      <div class="section-head">
+        <h2 class="section-title">Architectural Case Studies</h2>
+        <span class="section-note">Sanitized patterns &amp; trade-offs · Click any card to read</span>
+      </div>
+      <div class="card-stack">
+        <article class="card card-interactive" tabindex="0" role="button" data-drawer="cs-afo">
+          <div class="card-meta">
+            <span class="tag-mono">Backend &amp; AI Systems · FastAPI · MongoDB</span>
+            <span class="read-cue">Read breakdown →</span>
+          </div>
+          <h3>Designing a Low-Latency Finance AI Document Pipeline with Human-in-the-Loop Validation</h3>
+          <p>
+            Architected AFO's end-to-end document ingestion and reconciliation workflow combining PaddleOCR and LLMs behind FastAPI and MongoDB across 9+ downstream services — cutting end-to-end invoice turnaround from 180s to 55s without sacrificing financial accuracy.
+          </p>
+          <div class="pill-row">
+            <span class="pill">Python / FastAPI</span>
+            <span class="pill">LLMs + PaddleOCR</span>
+            <span class="pill">MongoDB Indexing</span>
+            <span class="pill">React.js</span>
+            <span class="pill">AR/AP · TDS · GST</span>
+          </div>
+        </article>
+
+        <article class="card card-interactive" tabindex="0" role="button" data-drawer="cs-cpp">
+          <div class="card-meta">
+            <span class="tag-mono">C++ Systems &amp; Diagnostics · GPU SDK</span>
+            <span class="read-cue">Read breakdown →</span>
+          </div>
+          <h3>Modernizing Legacy C++ Builds, Memory Reliability &amp; IP-Safe Crash Triage</h3>
+          <p>
+            Replaced 35–40 minute monolithic rebuilds with a modular incremental CMake system (up to 75% faster incremental builds), eliminated 3,000+ memory leaks via AddressSanitizer workflows, and engineered obfuscated debug symbols cutting crash triage from 2.5 hours to 30 minutes.
+          </p>
+          <div class="pill-row">
+            <span class="pill">C++ / Linux</span>
+            <span class="pill">CMake</span>
+            <span class="pill">AddressSanitizer (ASAN)</span>
+            <span class="pill">GDB / Symbols</span>
+            <span class="pill">Jenkins / Gerrit</span>
+          </div>
+        </article>
+
+        <article class="card card-interactive" tabindex="0" role="button" data-drawer="cs-tracing">
+          <div class="card-meta">
+            <span class="tag-mono">Developer Infrastructure · Cross-Team Tooling</span>
+            <span class="read-cue">Read breakdown →</span>
+          </div>
+          <h3>Automating Cross-Team API Tracing Across GPU SDK Interfaces</h3>
+          <p>
+            Built a Python-based code-generation and tracing pipeline that removed 90% of manual trace instrumentation across GPU SDK boundaries, standardizing diagnostics and accelerating root-cause analysis across 5+ engineering teams.
+          </p>
+          <div class="pill-row">
+            <span class="pill">Python Automation</span>
+            <span class="pill">C++ API Boundaries</span>
+            <span class="pill">CI/CD Validation</span>
+            <span class="pill">5+ Engineering Teams</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Selected Work / Projects -->
+    <section id="projects">
+      <div class="section-head">
+        <h2 class="section-title">Selected Engineering Work</h2>
+        <span class="section-note">Production systems &amp; interactive tooling</span>
+      </div>
+      <div class="card-grid-2">
+        <article class="card">
+          <div class="card-meta">
+            <span class="tag-mono">Open Source · Systems Modeling</span>
+          </div>
+          <h3>System Design Simulator</h3>
+          <p>
+            Interactive backend architecture simulator modeling saturation-driven p50/p95 tail latency, error emergence past 100% capacity, bottleneck-first scaling, read replication vs. write partitioning, and monthly infrastructure cost trade-offs across Clients → LB → App → Cache → DB.
+          </p>
+          <div class="pill-row">
+            <span class="pill">Tail Latency (p50/p95)</span>
+            <span class="pill">Bottleneck Analysis</span>
+            <span class="pill">Cost Trade-offs</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/am791/system-design-simulator" target="_blank" rel="noopener">GitHub Repository ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-meta">
+            <span class="tag-mono">Production SaaS · AIHIFusion</span>
+          </div>
+          <h3>AFO — Finance AI Automation Platform</h3>
+          <p>
+            End-to-end finance operations platform automating invoice generation, AR/AP workflows, payment reconciliation, TDS validation, and GST reconciliation across 9+ downstream services for production business clients (~750+ monthly invoices from initial launch).
+          </p>
+          <div class="pill-row">
+            <span class="pill">FastAPI</span>
+            <span class="pill">MongoDB</span>
+            <span class="pill">React.js</span>
+            <span class="pill">LLMs + OCR</span>
+          </div>
+          <div class="project-links">
+            <a href="https://afo.aihifusion.com" target="_blank" rel="noopener">Product Site ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Engineering Notes -->
+    <section id="notes">
+      <div class="section-head">
+        <h2 class="section-title">Engineering Notes</h2>
+        <span class="section-note">Short essays on architecture &amp; production trade-offs</span>
+      </div>
+      <div class="notes-list">
+        <div class="note-row" tabindex="0" role="button" data-drawer="note-topologies">
+          <div>
+            <h3>Deployment Topologies: Monolithic vs. Decoupled Trade-offs</h3>
+            <p>Why operational simplicity beats premature microservices — and the concrete signals that actually justify splitting a service.</p>
+          </div>
+          <span class="note-arrow">Read →</span>
+        </div>
+        <div class="note-row" tabindex="0" role="button" data-drawer="note-api">
+          <div>
+            <h3>API Design &amp; Versioning for Contract Integrity</h3>
+            <p>Preventing silent breaking changes across downstream reconciliation pipelines and multi-team SDK boundaries.</p>
+          </div>
+          <span class="note-arrow">Read →</span>
+        </div>
+        <div class="note-row" tabindex="0" role="button" data-drawer="note-testing">
+          <div>
+            <h3>The Testing Pyramid in Practice: Speed vs. Regression Confidence</h3>
+            <p>Balancing unit tests, sanitizer-backed integration suites, and CI feedback loops so engineers trust the build.</p>
+          </div>
+          <span class="note-arrow">Read →</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Education -->
+    <section id="experience">
+      <div class="section-head">
+        <h2 class="section-title">Career Progression</h2>
+        <span class="section-note">5+ years · Full details in resume PDF</span>
+      </div>
+      <div class="timeline">
+        <div class="role-group">
+          <div class="company-header">
+            <span class="company-name">AIHIFusion Technologies</span>
+            <span class="company-span">Oct 2021 – Present · 5+ yrs · Delhi / Gurugram</span>
+          </div>
+          <div class="role-item current">
+            <div class="role-top">
+              <span class="role-title">Senior Software Engineer</span>
+              <span class="role-dates">Apr 2025 – Present</span>
+            </div>
+            <p class="role-desc">Leading architecture and backend delivery for AFO (Finance AI platform): FastAPI, LLM + PaddleOCR pipeline (180s → 55s), and MongoDB data modeling across 9+ downstream reconciliation services.</p>
+          </div>
+          <div class="role-item">
+            <div class="role-top">
+              <span class="role-title">Software Engineer</span>
+              <span class="role-dates">Apr 2023 – Mar 2025</span>
+            </div>
+            <p class="role-desc">Owned GPU SDK C++ build modernization (up to 75% faster incremental CMake builds), IP-safe obfuscated debug symbols (80% faster crash triage), and automated Python API tracing across 5+ teams.</p>
+          </div>
+          <div class="role-item">
+            <div class="role-top">
+              <span class="role-title">Associate Software Engineer</span>
+              <span class="role-dates">Jan 2022 – Mar 2023</span>
+            </div>
+            <p class="role-desc">Resolved 3,000+ C++ memory leaks via AddressSanitizer (ASAN) integration and built automated Linux diagnostic harnesses in Gerrit/Jenkins CI pipelines.</p>
+          </div>
+          <div class="role-item">
+            <div class="role-top">
+              <span class="role-title">Associate Software Engineer Intern</span>
+              <span class="role-dates">Oct 2021 – Dec 2021</span>
+            </div>
+            <p class="role-desc">Automated Jenkins CI build validation and developer environment setup with Bash and Python; converted to full-time.</p>
+          </div>
+        </div>
+
+        <div class="card-grid-2">
+          <div class="role-group">
+            <div class="company-header">
+              <span class="company-name">HP Inc.</span>
+              <span class="company-span">Feb 2021 – Aug 2021 · Bengaluru</span>
+            </div>
+            <div class="role-item">
+              <div class="role-top">
+                <span class="role-title">IT Intern — Corporate Finance Ops</span>
+              </div>
+              <p class="role-desc">Maintained enterprise Accounts Payable &amp; Accounts Receivable workflows on SAP Fiori and SAP S/4HANA (FI/CO).</p>
+            </div>
+          </div>
+
+          <div class="role-group">
+            <div class="company-header">
+              <span class="company-name">Education</span>
+              <span class="company-span">2017 – 2021</span>
+            </div>
+            <div class="role-item">
+              <div class="role-top">
+                <span class="role-title">Shiv Nadar University</span>
+              </div>
+              <p class="role-desc">B.Tech in Electronics &amp; Communication Engineering. Finalist — Smart India Hackathon 2020 &amp; HCL Hackathon Q2 2020 (Top 9 / 150+ teams).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Stack -->
+    <section id="stack">
+      <div class="section-head">
+        <h2 class="section-title">Core Technical Stack</h2>
+      </div>
+      <div class="stack-grid">
+        <div class="stack-box">
+          <h4>Languages</h4>
+          <div class="pill-row">
+            <span class="pill">C++</span>
+            <span class="pill">Python</span>
+            <span class="pill">JavaScript</span>
+            <span class="pill">Bash</span>
+          </div>
+        </div>
+        <div class="stack-box">
+          <h4>Backend &amp; AI</h4>
+          <div class="pill-row">
+            <span class="pill">FastAPI</span>
+            <span class="pill">REST APIs</span>
+            <span class="pill">MongoDB</span>
+            <span class="pill">React.js</span>
+            <span class="pill">LLMs</span>
+            <span class="pill">PaddleOCR</span>
+          </div>
+        </div>
+        <div class="stack-box">
+          <h4>Systems &amp; Infra</h4>
+          <div class="pill-row">
+            <span class="pill">Linux</span>
+            <span class="pill">CMake</span>
+            <span class="pill">GDB / ASAN</span>
+            <span class="pill">Docker</span>
+            <span class="pill">AWS</span>
+            <span class="pill">Jenkins / Git / Gerrit</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="contact-card">
+        <div>
+          <h3>Get in touch</h3>
+          <p>Open to Senior Software Engineer, Backend, and Systems Infrastructure roles. Reach out directly by email or LinkedIn.</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="copyEmailContact" type="button" data-email="arjitm.mittal@gmail.com">Copy Email</button>
+          <a class="btn" href="https://www.linkedin.com/in/arjitmittal" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="./arjit_mittal_resume.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Arjit Mittal · Delhi / Gurugram, India</span>
+      <div class="footer-links">
+        <a href="https://github.com/am791" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/arjitmittal" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:arjitm.mittal@gmail.com">Email</a>
+        <a href="./arjit_mittal_resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Reader Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="drawer" id="readerDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="drawer-kicker" id="drawerKicker">Case Study</span>
+      <button class="drawer-close" id="drawerClose" type="button" aria-label="Close reader">ESC ✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <script>
+    (function () {
+      // Theme Toggle with localStorage persistence
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById('themeToggle');
+      const savedTheme = localStorage.getItem('am-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+      root.setAttribute('data-theme', initialTheme);
+
+      function updateThemeIcon() {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        toggleBtn.textContent = isDark ? '☀' : '☾';
+      }
+      updateThemeIcon();
+
+      toggleBtn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('am-theme', next);
+        updateThemeIcon();
+      });
+
+      // One-click email copy
+      function bindCopyEmail(btnId, defaultLabel) {
+        const btn = document.getElementById(btnId);
+        if (!btn) return;
+        btn.addEventListener('click', async () => {
+          const email = btn.getAttribute('data-email');
+          try {
+            await navigator.clipboard.writeText(email);
+            btn.textContent = 'Copied ✓';
+          } catch (_) {
+            window.location.href = 'mailto:' + email;
+          }
+          setTimeout(() => {
+            btn.textContent = defaultLabel;
+          }, 1800);
+        });
+      }
+      bindCopyEmail('copyEmailHero', 'arjitm.mittal@gmail.com');
+      bindCopyEmail('copyEmailContact', 'Copy Email');
+
+      // Reader Drawer Content (Sanitized Case Studies & Engineering Notes)
+      const ARTICLES = {
+        'cs-afo': {
+          kicker: 'Case Study 01 · Backend & Finance AI',
+          title: 'Designing a Low-Latency Finance AI Document Pipeline with Human-in-the-Loop Validation',
+          summary: 'How AFO replaced manual multi-step invoice processing with an OCR + LLM extraction pipeline behind FastAPI and MongoDB — cutting end-to-end turnaround by ~70% (180s → 55s) while preserving accounting accuracy.',
+          html: `
+            <h4>Problem &amp; Constraints</h4>
+            <p>Finance teams handling GST, TDS, and AR/AP workflows deal with highly inconsistent vendor invoice layouts. Pure rule-based parsers break on minor layout shifts, while naive end-to-end LLM calls introduce unpredictable latency and silent numeric hallucinations unacceptable in accounting ledgers.</p>
+            <div class="arch-diagram">Invoice Upload → FastAPI Ingestion → PaddleOCR Layout Extraction
+       ↓
+Structured LLM Normalization → Rule / Tax Validation (GST &amp; TDS)
+       ↓
+Human-in-the-Loop Review UI (React.js) → MongoDB → 9+ Reconciliation Services</div>
+            <h4>Key Architectural Decisions</h4>
+            <ul>
+              <li><strong>Two-stage extraction over single-shot prompting:</strong> Separated deterministic OCR text/coordinate extraction (PaddleOCR) from structured schema normalization (LLM) so reviewers can jump straight to low-confidence fields rather than re-reading whole PDFs.</li>
+              <li><strong>Multi-stage document modeling in MongoDB:</strong> Designed indexed schemas separating raw extraction snapshots, human-corrected states, and finalized financial records so 9+ downstream reconciliation services consume stable contracts cleanly.</li>
+              <li><strong>Audit-first human-in-the-loop (HITL):</strong> Built the React validation flow around exception highlighting (tax totals, vendor GSTINs, line-item math) instead of forcing manual review on high-confidence fields.</li>
+            </ul>
+            <h4>Measured Outcome</h4>
+            <ul>
+              <li>Cut end-to-end invoice processing time by <strong>~70% (180s → 55s)</strong> including human validation.</li>
+              <li>Replaced manual finance workflows from launch across <strong>7 initial business clients (~750 monthly invoices)</strong> with clean schema evolution across <strong>9+ downstream services</strong>.</li>
+            </ul>
+          `
+        },
+        'cs-cpp': {
+          kicker: 'Case Study 02 · C++ Systems & Reliability',
+          title: 'Modernizing Legacy C++ Builds, Memory Reliability & IP-Safe Crash Triage',
+          summary: 'Addressing three compounding bottlenecks in a large C++ GPU SDK codebase: 35–40 minute builds, long-running memory leaks, and stripped production binaries that slowed crash investigations to 2.5 hours.',
+          html: `
+            <h4>Problem &amp; Constraints</h4>
+            <p>As GPU SDK modules grew, legacy build scripts triggered 35–40 minute full rebuilds on routine changes. Simultaneously, memory leaks degraded long-running workloads, and shipping stripped binaries to protect proprietary IP left engineers spending hours manually reconstructing crash stacks.</p>
+            <h4>Key Architectural Decisions</h4>
+            <ul>
+              <li><strong>Modular incremental CMake migration:</strong> Replaced legacy build definitions with explicit target boundaries and automated migration tooling, cutting incremental build times by <strong>up to 75%</strong> and improving configuration efficiency by <strong>60%</strong> across CI/CD.</li>
+              <li><strong>Shift-left memory diagnostics with ASAN:</strong> Integrated AddressSanitizer (ASAN) harnesses and automated Linux diagnostic scripts directly into Gerrit/Jenkins verification flows, identifying and resolving <strong>3,000+ C++ memory leaks</strong> before release.</li>
+              <li><strong>Obfuscated debug symbol pipeline:</strong> Engineered a symbol mapping workflow that kept shipped production binaries free of readable proprietary identifiers while allowing internal engineers to reconstruct actionable stack traces rapidly.</li>
+            </ul>
+            <h4>Measured Outcome</h4>
+            <ul>
+              <li>Reduced crash triage and fault-identification time by <strong>80% (2.5 hours → 30 minutes)</strong> without exposing proprietary source symbols in production binaries.</li>
+              <li>Substantially improved runtime stability for long-running GPU workloads and daily developer iteration velocity.</li>
+            </ul>
+          `
+        },
+        'cs-tracing': {
+          kicker: 'Case Study 03 · Developer Infrastructure',
+          title: 'Automating Cross-Team API Tracing Across GPU SDK Interfaces',
+          summary: 'Eliminating brittle hand-written trace macros across shared C++ GPU SDK boundaries with an automated Python instrumentation pipeline adopted by 5+ engineering teams.',
+          html: `
+            <h4>Problem &amp; Constraints</h4>
+            <p>Debugging multi-layer SDK failures required accurate entry/exit traces across hundreds of C++ API boundaries. Hand-maintaining trace hooks caused drift whenever headers changed, wasted engineering hours, and produced inconsistent logs across teams.</p>
+            <h4>Key Architectural Decisions</h4>
+            <ul>
+              <li><strong>Automated header-to-trace generation:</strong> Built a Python pipeline parsing SDK interface definitions to emit consistent trace wrappers automatically during build validation.</li>
+              <li><strong>Zero-drift CI enforcement:</strong> Wired generation checks into existing Jenkins/Gerrit workflows so new or modified public APIs automatically inherited standardized tracing with minimal manual intervention.</li>
+            </ul>
+            <h4>Measured Outcome</h4>
+            <ul>
+              <li>Eliminated <strong>90% of manual trace instrumentation effort</strong> across GPU SDK interfaces.</li>
+              <li>Standardized root-cause debugging diagnostics across <strong>5+ engineering teams</strong>.</li>
+            </ul>
+          `
+        },
+        'note-topologies': {
+          kicker: 'Engineering Note · System Design',
+          title: 'Deployment Topologies: Monolithic vs. Decoupled Trade-offs',
+          summary: 'Architecture should track operational constraints, not trends. A practical framework for deciding when to keep components co-located vs. splitting services.',
+          html: `
+            <h4>The Core Trade-off</h4>
+            <p>Every network hop trades in-process simplicity for independent scaling and deployment isolation. Splitting too early multiplies serialization overhead, partial failure modes, distributed tracing burden, and schema-versioning coordination.</p>
+            <h4>When a Modular Monolith Wins</h4>
+            <ul>
+              <li>Team size is small enough that a single CI/CD pipeline remains fast and reliable.</li>
+              <li>Domain boundaries are still evolving and cross-module refactoring happens weekly.</li>
+              <li>Strict transactional consistency matters more than independent horizontal scaling of individual endpoints.</li>
+            </ul>
+            <h4>Concrete Signals to Decouple</h4>
+            <ul>
+              <li><strong>Asymmetric resource profiles:</strong> For example, isolating heavy OCR/LLM inference workers from low-latency REST API gateways.</li>
+              <li><strong>Blast-radius isolation:</strong> Preventing long-running batch reconciliation jobs from starving interactive user requests.</li>
+              <li><strong>Independent release cadences:</strong> Multiple teams blocking each other in the same deployment queue.</li>
+            </ul>
+          `
+        },
+        'note-api': {
+          kicker: 'Engineering Note · Backend Craft',
+          title: 'API Design & Versioning for Contract Integrity',
+          summary: 'How explicit contracts, additive evolution, and backward-compatible schemas keep multi-service systems stable as teams scale.',
+          html: `
+            <h4>Why Contracts Break Quietly</h4>
+            <p>Most production integration incidents aren't caused by dramatic rewrites — they happen when a producer renames a field, changes a nullable default, or alters enum semantics without realizing how downstream consumers parse payloads.</p>
+            <h4>Practical Rules That Hold Up in Production</h4>
+            <ul>
+              <li><strong>Prefer additive evolution:</strong> Add new fields and deprecate old ones across a clear migration window instead of mutating existing fields in place.</li>
+              <li><strong>Separate internal storage models from external DTOs:</strong> Database indexing optimizations should never leak directly into API response shapes.</li>
+              <li><strong>Version intentionally:</strong> Reserve major URL/header versions for true semantic breaks; automate contract validation in CI so breaking schema diffs fail before merge.</li>
+            </ul>
+          `
+        },
+        'note-testing': {
+          kicker: 'Engineering Note · Reliability & CI/CD',
+          title: 'The Testing Pyramid in Practice: Speed vs. Regression Confidence',
+          summary: 'Why slow, flaky end-to-end suites erode engineering trust — and how pairing fast unit tests with targeted integration and sanitizer runs keeps pipelines honest.',
+          html: `
+            <h4>Optimizing for Signal per Minute</h4>
+            <p>A test suite only protects production if engineers actually trust and run it. When CI pipelines take 40 minutes and flake intermittently, teams start ignoring failures or bypassing checks.</p>
+            <h4>Balancing the Layers</h4>
+            <ul>
+              <li><strong>Unit tests for pure logic &amp; edge cases:</strong> Fast, deterministic, and cheap to run on every commit (tax calculations, schema validators, state machines).</li>
+              <li><strong>Targeted integration &amp; sanitizer tests:</strong> Verify real boundaries — database indexes, API serialization contracts, and ASAN memory safety on C++ code paths.</li>
+              <li><strong>Lean end-to-end smoke paths:</strong> Reserve browser/full-stack E2E tests for critical revenue or compliance flows rather than duplicating unit-level permutations.</li>
+            </ul>
+          `
+        }
+      };
+
+      const drawer = document.getElementById('readerDrawer');
+      const backdrop = document.getElementById('drawerBackdrop');
+      const closeBtn = document.getElementById('drawerClose');
+      const kickerEl = document.getElementById('drawerKicker');
+      const bodyEl = document.getElementById('drawerBody');
+      let lastFocused = null;
+
+      function openDrawer(key) {
+        const item = ARTICLES[key];
+        if (!item) return;
+        lastFocused = document.activeElement;
+        kickerEl.textContent = item.kicker;
+        bodyEl.innerHTML =
+          '<h2 id="drawerTitle">' + item.title + '</h2>' +
+          '<p class="drawer-summary">' + item.summary + '</p>' +
+          item.html;
+        drawer.classList.add('open');
+        backdrop.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+        backdrop.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        bodyEl.scrollTop = 0;
+        closeBtn.focus();
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove('open');
+        backdrop.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+        backdrop.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastFocused && typeof lastFocused.focus === 'function') {
+          lastFocused.focus();
+        }
+      }
+
+      document.querySelectorAll('[data-drawer]').forEach((el) => {
+        el.addEventListener('click', () => openDrawer(el.getAttribute('data-drawer')));
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openDrawer(el.getAttribute('data-drawer'));
+          }
+        });
+      });
+
+      closeBtn.addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawer.classList.contains('open')) {
+          closeDrawer();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
